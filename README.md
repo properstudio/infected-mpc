@@ -1,4 +1,4 @@
-# Infected by ProperStyle 1.1.0
+# Infected by ProperStyle 1.2.0
 
 A Virus TI / Snow emulation as an instrument plugin for 64-bit Akai MPC standalone hardware.
 Free software (GPL-3.0). Polish version below / wersja polska niżej.
@@ -12,13 +12,15 @@ Infected runs the original Virus TI firmware on gearmulator's DSP56300 emulator,
 attached. It adds its own pages for the MPC's touch screen:
 
 - **MAIN**: bank, sound and the most used controls.
-- **BROWSE**: factory and user banks, sound lists, favourites (star a sound, find it under FAVS).
+- **BROWSE**: factory and user banks, sound lists, favourites (star a sound, find it under FAVS), and CATEGORY: the
+  Virus' own sound categories (Lead, Bass, Pad, Pluck, Arpeggiator...) listed across all banks of the group.
 - **LOOP**: a loop recorder that freezes the synth to audio in step with your sequence (the emulator stops, CPU is
   freed). A bounce or resample of a frozen loop lands exactly on the grid. A frozen instance also unloads the
   emulator after 3 seconds, so its memory is freed too; going back to LIVE boots it again (a few seconds).
 - **OSC, FILTER, ENV, LFO, FX 1, FX 2, MIX, ARP**: the sound parameters.
 - **ARP EDIT**: the Virus user arpeggiator pattern, 32 steps with velocity and length.
-- **SETUP**: emulation model (Snow / TI2), buffer, load meters, about.
+- **SETUP**: emulation model (Snow / TI2), buffer, load meters, about, and UPDATE: CHECK FOR UPDATES asks GitHub
+  (only when you tap it) and shows the release notes; INSTALL UPDATE then installs the new version (restart after).
 
 ### Requirements
 - A standalone MPC with a 64-bit processor (such as MPC Key 37 G2, Live III, XL). Tested on an MPC Key 37 G2.
@@ -58,7 +60,8 @@ if it is not there.
   the plugin, open `Presets/0000-Default.xpl` in a text editor and replace `%payload-path%` with the path of your
   `VST2 Plugins` folder on the MPC, for example `/media/AKAI USB/VST2 Plugins`.
 
-**Updating**: copy the new `ProperStyle - VST - Infected` folder over the old one. Your firmware, banks and
+**Updating**: from 1.2.0 on, SETUP > CHECK FOR UPDATES > INSTALL UPDATE does it on the MPC (it needs a network
+connection; restart the MPC afterwards). By hand: copy the new `ProperStyle - VST - Infected` folder over the old one. Your firmware, banks and
 favourites (`Content/favorites.txt`) stay as long as you do not delete `Content`.
 
 ### Known limits
@@ -75,7 +78,7 @@ Infected is free and will stay free. If you like it, you can buy me a coffee: **
   with **no warranty**; you use it at your own risk.
 - It is a modified version of **gearmulator** by The Usual Suspects (https://github.com/dsp56300/gearmulator) and
   uses dsp56300, AsmJit, libresample and inMusic's MPC Plugin SDK; full credits in `Content/CREDITS.txt`.
-- The complete source code of this release is published next to it (`infected-mpc-source-1.1.0.zip`), as the
+- The complete source code of this release is published next to it (`infected-mpc-source-1.2.0.zip`), as the
   GPL requires.
 - **No firmware is included or distributed.** The Virus firmware is Access Music's copyrighted work; supply your
   own copy.
@@ -92,13 +95,15 @@ Infected uruchamia oryginalny firmware Virusa TI na emulatorze DSP56300 z projek
 MPC, bez komputera. Ma własne strony na ekran dotykowy MPC:
 
 - **MAIN**: bank, brzmienie i najczęściej używane parametry.
-- **BROWSE**: banki fabryczne i własne, listy brzmień, ulubione (gwiazdka przy brzmieniu, lista pod FAVS).
+- **BROWSE**: banki fabryczne i własne, listy brzmień, ulubione (gwiazdka przy brzmieniu, lista pod FAVS) oraz
+  CATEGORY: kategorie brzmień Virusa (Lead, Bass, Pad, Pluck, Arpeggiator...) ze wszystkich banków danej grupy.
 - **LOOP**: looper, który zamraża syntezator do audio równo z sekwencją (emulator się zatrzymuje, procesor
   odpoczywa). Zgranie lub resampling zamrożonej pętli trafia dokładnie w siatkę. Po 3 sekundach zamrożona
   instancja wyłącza też emulator i zwalnia jego pamięć; powrót do LIVE uruchamia go ponownie (kilka sekund).
 - **OSC, FILTER, ENV, LFO, FX 1, FX 2, MIX, ARP**: parametry brzmienia.
 - **ARP EDIT**: własny wzór arpeggiatora Virusa, 32 kroki z velocity i długością.
-- **SETUP**: model emulacji (Snow / TI2), bufor, wskaźniki obciążenia, informacje.
+- **SETUP**: model emulacji (Snow / TI2), bufor, wskaźniki obciążenia, informacje oraz UPDATE: CHECK FOR UPDATES
+  pyta GitHuba (tylko po dotknięciu) i pokazuje listę zmian; INSTALL UPDATE instaluje nową wersję (potem restart).
 
 ### Wymagania
 - MPC standalone z 64-bitowym procesorem (np. MPC Key 37 G2, Live III, XL). Testowane na MPC Key 37 G2.
@@ -137,7 +142,8 @@ dysku, którego używa MPC (pendrive, karta SD albo dysk wewnętrzny). Jeśli `V
   wtyczki, otwórz `Presets/0000-Default.xpl` w edytorze tekstu i zamień `%payload-path%` na ścieżkę do folderu
   `VST2 Plugins` na MPC, na przykład `/media/AKAI USB/VST2 Plugins`.
 
-**Aktualizacja**: skopiuj nowy folder `ProperStyle - VST - Infected` na stary. Firmware, banki i ulubione
+**Aktualizacja**: od wersji 1.2.0 robi ją SETUP > CHECK FOR UPDATES > INSTALL UPDATE na samym MPC (potrzebny
+internet; potem restart MPC). Ręcznie: skopiuj nowy folder `ProperStyle - VST - Infected` na stary. Firmware, banki i ulubione
 (`Content/favorites.txt`) zostają, dopóki nie usuniesz folderu `Content`.
 
 ### Ograniczenia
@@ -156,7 +162,7 @@ nie odblokowują.
   Jest dostarczany **bez żadnej gwarancji**; używasz go na własną odpowiedzialność.
 - Jest zmodyfikowaną wersją **gearmulatora** autorstwa The Usual Suspects (https://github.com/dsp56300/gearmulator)
   i korzysta z dsp56300, AsmJit, libresample oraz MPC Plugin SDK od inMusic; pełna lista w `Content/CREDITS.txt`.
-- Pełny kod źródłowy tego wydania jest opublikowany obok niego (`infected-mpc-source-1.1.0.zip`), jak wymaga GPL.
+- Pełny kod źródłowy tego wydania jest opublikowany obok niego (`infected-mpc-source-1.2.0.zip`), jak wymaga GPL.
 - **Paczka nie zawiera i nie rozpowszechnia firmware.** Firmware Virusa jest utworem chronionym prawem autorskim
   Access Music; używaj własnej kopii.
 - Infected **nie jest tworzony, popierany ani wspierany** przez Access Music, Akai Professional / inMusic ani
